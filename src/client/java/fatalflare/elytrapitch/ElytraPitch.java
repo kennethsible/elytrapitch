@@ -9,7 +9,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -107,7 +106,7 @@ public class ElytraPitch implements ClientModInitializer {
 		});
 	}
 
-	private void render(GuiGraphicsExtractor drawContext, DeltaTracker tickCounter) {
+	private void render(GuiGraphicsExtractor drawContext) {
 		Minecraft minecraft = Minecraft.getInstance();
 		Player player = minecraft.player;
 
