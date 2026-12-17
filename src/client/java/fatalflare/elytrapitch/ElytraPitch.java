@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.serializer.Toml4jConfigSerializer;
-import net.fabricmc.api.ModInitializer;
+import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -21,11 +21,10 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class ElytraPitch implements ModInitializer {
+public class ElytraPitch implements ClientModInitializer {
 	public static final String MOD_ID = "elytrapitch";
 	public static final String MOD_NAME = "Elytra Pitch";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -43,7 +42,7 @@ public class ElytraPitch implements ModInitializer {
 	private static final KeyMapping.Category ELYTRA_PITCH_CATEGORY = KeyMapping.Category.register(ELYTRA_PITCH_LAYER);
 
 	@Override
-	public void onInitialize() {
+	public void onInitializeClient() {
 		AutoConfig.register(ModConfig.class, Toml4jConfigSerializer::new);
 		config = AutoConfig.getConfigHolder(ModConfig.class).getConfig();
 		registerKeyBindings();
@@ -52,11 +51,11 @@ public class ElytraPitch implements ModInitializer {
 	}
 
 	private void registerKeyBindings() {
-		keyBinding1 = KeyMappingHelper.registerKeyMapping(new KeyMapping("Toggle Flight HUD", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, ELYTRA_PITCH_CATEGORY));
-		keyBinding2 = KeyMappingHelper.registerKeyMapping(new KeyMapping("Toggle Pitch Lock", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, ELYTRA_PITCH_CATEGORY));
-		keyBinding3 = KeyMappingHelper.registerKeyMapping(new KeyMapping("Snap to Ascend", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, ELYTRA_PITCH_CATEGORY));
-		keyBinding4 = KeyMappingHelper.registerKeyMapping(new KeyMapping("Snap to Descend", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, ELYTRA_PITCH_CATEGORY));
-		keyBinding5 = KeyMappingHelper.registerKeyMapping(new KeyMapping("Snap to Glide", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, ELYTRA_PITCH_CATEGORY));
+		keyBinding1 = KeyMappingHelper.registerKeyMapping(new KeyMapping("Toggle Flight HUD", InputConstants.Type.KEYBOARD, InputConstants.KEY_H, ELYTRA_PITCH_CATEGORY));
+		keyBinding2 = KeyMappingHelper.registerKeyMapping(new KeyMapping("Toggle Pitch Lock", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), ELYTRA_PITCH_CATEGORY));
+		keyBinding3 = KeyMappingHelper.registerKeyMapping(new KeyMapping("Snap to Ascend", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), ELYTRA_PITCH_CATEGORY));
+		keyBinding4 = KeyMappingHelper.registerKeyMapping(new KeyMapping("Snap to Descend", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), ELYTRA_PITCH_CATEGORY));
+		keyBinding5 = KeyMappingHelper.registerKeyMapping(new KeyMapping("Snap to Glide", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), ELYTRA_PITCH_CATEGORY));
 	}
 
 	private void registerTickEvents() {

@@ -3,6 +3,10 @@ plugins {
 	id 'maven-publish'
 }
 
+loom {
+	splitEnvironmentSourceSets()
+}
+
 version = project.mod_version
 group = project.maven_group
 
@@ -58,7 +62,7 @@ dependencies {
 	implementation "eu.pb4:trinkets:${project.trinkets_version}"
 }
 
-processResources {
+tasks.withType(ProcessResources).configureEach {
 	inputs.property "version", project.version
 	inputs.property "loader_version", project.loader_version
 	inputs.property "minecraft_version", project.minecraft_version

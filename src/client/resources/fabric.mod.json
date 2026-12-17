@@ -16,7 +16,7 @@
 	"icon": "assets/elytrapitch/icon.png",
 	"environment": "client",
 	"entrypoints": {
-		"main": [
+		"client": [
 			"fatalflare.elytrapitch.ElytraPitch"
 		],
 		"modmenu": [
